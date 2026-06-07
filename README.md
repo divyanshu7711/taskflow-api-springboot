@@ -1,92 +1,74 @@
-# TaskFlow API – Java Spring Boot
+# TaskFlow API
 
-A **RESTful Task Management API** built with Java Spring Boot, Hibernate ORM, and MySQL. Implements full CRUD operations following a clean layered architecture (Controller → Service → DAO → Database).
+This is a simple REST API project I made using Spring Boot and MySQL. It is basically a task manager where you can create, read, update and delete tasks using API calls.
 
-## 🚀 Features
+I made this project to practice Spring Boot and understand how REST APIs work with a database.
 
-- **REST API**: Full CRUD endpoints for task management
-- **Layered Architecture**: Controller → Service → DAO separation of concerns
-- **Hibernate ORM**: JPA entity mapping with optimized queries
-- **MySQL Integration**: Persistent data storage with schema scripts
-- **Spring Boot DevTools**: Hot reload for rapid development
-- **Exception Handling**: Runtime exceptions for invalid resource access
+## Features
 
-## 🛠️ Tech Stack
+- Create a task
+- Get all tasks
+- Get one task by id
+- Update a task
+- Delete a task
 
-- **Language**: Java 8
-- **Framework**: Spring Boot 2.1.1
-- **ORM**: Hibernate / Spring Data JPA
-- **Database**: MySQL
-- **Build Tool**: Maven
+## Tech Stack
 
-## 📌 API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/tasks` | Create a new task |
-| GET | `/api/tasks` | Get all tasks |
-| GET | `/api/tasks/{id}` | Get task by ID |
-| PUT | `/api/tasks` | Update a task |
-| DELETE | `/api/tasks/{id}` | Delete a task |
-
-## ⚙️ Setup & Installation
-
-### Prerequisites
-- Java 8+
-- Maven
+- Java
+- Spring Boot
+- Hibernate / JPA
 - MySQL
+- Maven
 
-```bash
-# Clone the repository
-git clone https://github.com/divyanshu7711/taskflow-api-springboot
-cd taskflow-api-springboot
+## How to run
 
-# Setup MySQL database
+Make sure you have Java and MySQL installed.
+
+First create the database, I have added a sql file, just run that
+
+```
 mysql -u root -p < src/main/resources/taskflow.sql
+```
 
-# Update DB credentials in application.properties
-nano src/main/resources/application.properties
+then update your db username and password in application.properties
 
-# Build and run
+```
+spring.datasource.username=root
+spring.datasource.password=yourpassword
+```
+
+then run the project
+
+```
 mvn spring-boot:run
 ```
 
-## 📖 Sample Requests
+API will start on port 8080
 
-```bash
-# Create a task
-curl -X POST http://localhost:8080/api/tasks \
-  -H 'Content-Type: application/json' \
-  -d '{"title":"Write tests","description":"Unit test all APIs","status":"PENDING"}'
+## API Endpoints
 
-# Get all tasks
-curl http://localhost:8080/api/tasks
+| Method | URL | What it does |
+|--------|-----|--------------|
+| POST | /api/tasks | add new task |
+| GET | /api/tasks | get all tasks |
+| GET | /api/tasks/{id} | get one task |
+| PUT | /api/tasks | update task |
+| DELETE | /api/tasks/{id} | delete task |
 
-# Get task by ID
-curl http://localhost:8080/api/tasks/1
+## Testing
 
-# Update a task
-curl -X PUT http://localhost:8080/api/tasks \
-  -H 'Content-Type: application/json' \
-  -d '{"id":1,"title":"Write tests","description":"Updated","status":"DONE"}'
+You can test using Postman. Just send JSON like this for creating a task
 
-# Delete a task
-curl -X DELETE http://localhost:8080/api/tasks/1
+```json
+{
+  "title": "my task",
+  "description": "some description",
+  "status": "PENDING"
+}
 ```
 
-## 🏗️ Project Structure
+## Note
 
-```
-src/main/java/com/divyanshu/taskflow/
-├── TaskflowApplication.java       # Entry point
-├── controller/
-│   └── TaskController.java          # REST endpoints
-├── service/
-│   ├── TaskService.java             # Service interface
-│   └── TaskServiceImpl.java         # Business logic
-├── dao/
-│   ├── TaskDAO.java                 # DAO interface
-│   └── TaskDAOImpl.java             # Hibernate queries
-└── model/
-    └── Task.java                    # JPA Entity
-```
+- I am still learning Spring Boot so code might not follow all best practices
+- error handling is basic right now
+- planning to add more features later like authentication etc
